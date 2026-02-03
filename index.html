@@ -3,528 +3,521 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="Base colaborativa de fornecedores para deep techs. Curadoria mensal, indicações da comunidade e acesso organizado a prestadores e parceiros." />
 
-  <title>Base de Fornecedores | Comunidade Fomento para Deep Techs</title>
+  <title>AXIS Deep Tech | O eixo da inovação de base científica</title>
+  <meta name="description" content="AXIS Deep Tech é um ambiente de articulação para inovação de base científica. Conexão curada entre startups deep tech, fornecedores especializados, pesquisadores, investidores e instituições." />
 
   <!-- Open Graph -->
-  <meta property="og:title" content="Base de Fornecedores | Comunidade Fomento para Deep Techs" />
-  <meta property="og:description" content="Base colaborativa e curada de fornecedores indicados pela comunidade. Atualização mensal e acesso organizado." />
+  <meta property="og:title" content="AXIS Deep Tech" />
+  <meta property="og:description" content="O eixo da inovação de base científica. Ambiente curado de articulação entre startups deep tech, fornecedores e parceiros." />
   <meta property="og:type" content="website" />
-  <meta property="og:image" content="https://fomentosdeeptech.github.io/base-fornecedores-deeptech/og.png" />
-  <meta property="og:url" content="https://fomentosdeeptech.github.io/base-fornecedores-deeptech/" />
+  <meta property="og:url" content="https://SEU-DOMINIO-AQUI/" />
+  <meta property="og:image" content="https://SEU-DOMINIO-AQUI/assets/og-axis.jpg" />
+
+  <link rel="icon" href="/favicon.ico" sizes="any" />
 
   <style>
     :root{
-      --bg: #0b1220;
-      --panel: #0f1a30;
-      --card: #ffffff;
-      --text: #0b1220;
-      --muted: #5b677a;
-      --brand: #0b5cab;
-      --brand2:#0a3f73;
-      --line: rgba(255,255,255,.12);
-      --shadow: 0 12px 28px rgba(0,0,0,.18);
+      --bg: #070A12;
+      --bg2:#0A0F1F;
+      --card:#0D152B;
+      --text:#EAF0FF;
+      --muted:#A9B6D6;
+      --line: rgba(234,240,255,.12);
+      --accent:#7AA2FF;
+      --accent2:#A7FFDA;
+      --shadow: 0 20px 60px rgba(0,0,0,.45);
       --radius: 18px;
-      --radius2: 14px;
-      --max: 1100px;
+      --radius2: 26px;
+      --max: 1120px;
     }
 
-    *{ box-sizing: border-box; }
-    html, body{ height: 100%; }
+    *{box-sizing:border-box}
+    html,body{height:100%}
     body{
       margin:0;
-      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Noto Sans", "Liberation Sans", sans-serif;
-      background: linear-gradient(180deg, #061025 0%, #070b14 100%);
-      color: #fff;
-      line-height: 1.5;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      color:var(--text);
+      background:
+        radial-gradient(900px 600px at 18% 12%, rgba(122,162,255,.18), transparent 55%),
+        radial-gradient(900px 600px at 78% 18%, rgba(167,255,218,.12), transparent 55%),
+        radial-gradient(900px 600px at 60% 78%, rgba(122,162,255,.10), transparent 55%),
+        linear-gradient(180deg, var(--bg), var(--bg2));
+      line-height:1.45;
     }
 
-    a{ color: inherit; text-decoration: none; }
-    a.underline{ text-decoration: underline; text-underline-offset: 3px; }
+    a{color:inherit; text-decoration:none}
+    .wrap{max-width:var(--max); margin:0 auto; padding:0 22px}
 
-    .wrap{ max-width: var(--max); margin: 0 auto; padding: 0 22px; }
-
-    /* Topbar */
-    .topbar{
-      position: sticky;
-      top: 0;
-      z-index: 10;
-      backdrop-filter: blur(10px);
-      background: rgba(6, 16, 37, .75);
-      border-bottom: 1px solid var(--line);
+    /* Nav */
+    .nav{
+      position:sticky; top:0;
+      z-index:20;
+      backdrop-filter: blur(14px);
+      background: rgba(7,10,18,.65);
+      border-bottom:1px solid var(--line);
     }
-    .topbar-inner{
-      display:flex;
-      align-items:center;
-      justify-content:space-between;
-      gap: 16px;
-      padding: 14px 0;
+    .nav-inner{
+      display:flex; align-items:center; justify-content:space-between;
+      padding:14px 0;
     }
     .brand{
-      display:flex;
-      flex-direction:column;
-      gap:2px;
+      display:flex; gap:12px; align-items:center;
+      font-weight:800; letter-spacing:.08em;
+      text-transform:uppercase;
     }
-    .brand strong{ font-size: 14px; letter-spacing: .2px; }
-    .brand span{ font-size: 12px; color: rgba(255,255,255,.75); }
+    .mark{
+      width:36px; height:36px; border-radius:12px;
+      background:
+        radial-gradient(14px 14px at 30% 30%, rgba(167,255,218,.9), transparent 60%),
+        radial-gradient(18px 18px at 70% 70%, rgba(122,162,255,.9), transparent 60%),
+        linear-gradient(135deg, rgba(122,162,255,.35), rgba(167,255,218,.18));
+      border:1px solid rgba(234,240,255,.16);
+      box-shadow: 0 10px 30px rgba(0,0,0,.35);
+    }
+    .nav-links{
+      display:flex; gap:18px; align-items:center;
+      color:var(--muted);
+      font-weight:600;
+    }
+    .nav-links a{padding:10px 10px; border-radius:12px}
+    .nav-links a:hover{background: rgba(234,240,255,.06); color:var(--text)}
+    .nav-cta{
+      display:flex; gap:10px; align-items:center;
+    }
 
-    .nav{
-      display:flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      justify-content: flex-end;
+    /* Buttons */
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center;
+      gap:10px;
+      padding:12px 14px;
+      border-radius:14px;
+      border:1px solid rgba(234,240,255,.16);
+      background: rgba(234,240,255,.04);
+      color:var(--text);
+      font-weight:700;
+      cursor:pointer;
+      transition: transform .12s ease, background .12s ease, border-color .12s ease;
+      white-space:nowrap;
     }
-    .nav a{
-      font-size: 12.5px;
-      padding: 8px 10px;
-      border: 1px solid rgba(255,255,255,.14);
-      border-radius: 999px;
-      color: rgba(255,255,255,.92);
-      transition: .18s ease;
+    .btn:hover{transform: translateY(-1px); background: rgba(234,240,255,.07); border-color: rgba(234,240,255,.22)}
+    .btn-primary{
+      border-color: rgba(122,162,255,.55);
+      background: linear-gradient(135deg, rgba(122,162,255,.25), rgba(167,255,218,.10));
     }
-    .nav a:hover{
-      border-color: rgba(255,255,255,.30);
-      transform: translateY(-1px);
-    }
+    .btn-primary:hover{border-color: rgba(122,162,255,.75)}
+    .btn small{opacity:.9; font-weight:800}
 
     /* Hero */
-    .hero{
-      padding: 44px 0 24px;
-    }
+    .hero{padding:62px 0 26px}
     .hero-grid{
       display:grid;
-      grid-template-columns: 1.35fr .65fr;
-      gap: 18px;
-      align-items: stretch;
+      grid-template-columns: 1.3fr .7fr;
+      gap:18px;
+      align-items:stretch;
     }
-    .hero-card{
-      background: linear-gradient(135deg, rgba(11,92,171,.24), rgba(10,63,115,.18));
-      border: 1px solid rgba(255,255,255,.14);
-      border-radius: var(--radius);
-      padding: 26px;
+    .panel{
+      border:1px solid var(--line);
+      background: rgba(13,21,43,.62);
+      border-radius: var(--radius2);
       box-shadow: var(--shadow);
+      overflow:hidden;
     }
-    .hero h1{
-      margin: 0 0 10px;
-      font-size: 30px;
-      line-height: 1.15;
-      letter-spacing: .2px;
+    .hero-main{padding:34px 30px}
+    .kicker{
+      display:inline-flex; align-items:center; gap:10px;
+      padding:8px 12px;
+      border-radius:999px;
+      border:1px solid rgba(234,240,255,.16);
+      background: rgba(234,240,255,.04);
+      color:var(--muted);
+      font-weight:700;
+      letter-spacing:.02em;
+      margin-bottom:14px;
     }
-    .hero p{
-      margin: 0 0 14px;
-      color: rgba(255,255,255,.86);
-      font-size: 14.5px;
+    .dot{
+      width:10px; height:10px; border-radius:50%;
+      background: radial-gradient(circle, var(--accent2), rgba(167,255,218,.25));
+      box-shadow: 0 0 0 6px rgba(167,255,218,.10);
     }
-    .meta{
-      display:flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-top: 10px;
+    h1{
+      margin:0 0 10px;
+      font-size: clamp(30px, 3.2vw, 46px);
+      line-height:1.05;
+      letter-spacing: -0.02em;
     }
-    .pill{
-      font-size: 12px;
-      padding: 7px 10px;
-      border-radius: 999px;
-      border: 1px solid rgba(255,255,255,.18);
-      background: rgba(0,0,0,.12);
-      color: rgba(255,255,255,.9);
+    .subtitle{
+      margin:0 0 18px;
+      color:var(--muted);
+      font-size: 16px;
+      max-width: 62ch;
     }
-    .cta{
-      display:flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-top: 14px;
+    .hero-cta{
+      display:flex; gap:10px; flex-wrap:wrap;
+      margin-top:18px;
     }
-    .btn{
-      display:inline-flex;
-      align-items:center;
-      justify-content:center;
-      gap: 10px;
-      padding: 10px 14px;
-      border-radius: 12px;
-      border: 1px solid rgba(255,255,255,.18);
-      font-weight: 650;
+    .micro{
+      margin-top:14px;
+      color: rgba(234,240,255,.70);
       font-size: 13px;
-      transition: .18s ease;
-      cursor: pointer;
-      user-select:none;
     }
-    .btn-primary{
-      background: linear-gradient(180deg, #0b5cab, #0a4581);
-      border-color: rgba(255,255,255,.18);
-      color: #fff;
-    }
-    .btn-primary:hover{ transform: translateY(-1px); filter: brightness(1.03); }
-    .btn-ghost{
-      background: rgba(255,255,255,.06);
-      color: rgba(255,255,255,.92);
-    }
-    .btn-ghost:hover{ transform: translateY(-1px); border-color: rgba(255,255,255,.30); }
+    .micro a{color: rgba(122,162,255,.95); font-weight:800}
 
-    .aside-card{
-      background: rgba(255,255,255,.06);
-      border: 1px solid rgba(255,255,255,.14);
-      border-radius: var(--radius);
-      padding: 18px;
-      box-shadow: var(--shadow);
+    /* Side card */
+    .hero-side{padding:26px 22px; display:flex; flex-direction:column; gap:14px}
+    .side-title{
+      font-weight:900;
+      letter-spacing:.02em;
+      margin:0;
     }
-    .aside-card h3{
-      margin: 0 0 10px;
-      font-size: 14px;
-      letter-spacing: .2px;
+    .side-list{margin:0; padding:0 0 0 18px; color:var(--muted)}
+    .side-list li{margin:8px 0}
+    .badge-row{display:flex; flex-wrap:wrap; gap:10px; margin-top:6px}
+    .badge{
+      padding:8px 10px;
+      border-radius:999px;
+      border:1px solid rgba(234,240,255,.14);
+      background: rgba(234,240,255,.04);
+      color: rgba(234,240,255,.78);
+      font-weight:800;
+      font-size:12px;
     }
-    .aside-card ul{
-      margin: 0;
-      padding-left: 18px;
-      color: rgba(255,255,255,.86);
-      font-size: 13.5px;
-    }
-    .aside-card li{ margin: 6px 0; }
 
     /* Sections */
-    section{
-      padding: 18px 0;
+    section{padding:26px 0}
+    .section-title{
+      margin:0 0 10px;
+      font-size: 20px;
+      letter-spacing:-0.01em;
+    }
+    .section-lead{
+      margin:0 0 18px;
+      color:var(--muted);
+      max-width: 78ch;
     }
     .grid{
       display:grid;
       grid-template-columns: repeat(12, 1fr);
-      gap: 16px;
+      gap:14px;
     }
     .card{
-      background: #fff;
-      color: var(--text);
+      grid-column: span 4;
+      padding:18px 18px 16px;
       border-radius: var(--radius);
-      box-shadow: var(--shadow);
-      padding: 22px;
+      border:1px solid var(--line);
+      background: rgba(13,21,43,.55);
+      box-shadow: 0 14px 40px rgba(0,0,0,.25);
+      min-height: 138px;
     }
-    .card h2{
-      margin: 0 0 10px;
-      font-size: 20px;
-      letter-spacing: .2px;
-    }
-    .card p{
-      margin: 0 0 10px;
-      color: #1f2a3a;
-      font-size: 14.5px;
-    }
-    .card .muted{
-      color: var(--muted);
-      font-size: 13.5px;
-    }
-    .card ul{
-      margin: 10px 0 0;
+    .card h3{margin:0 0 6px; font-size:16px}
+    .card p{margin:0; color:var(--muted); font-size:14px}
+    .list{
+      margin:10px 0 0;
       padding-left: 18px;
-      color: #1f2a3a;
-      font-size: 14.5px;
-    }
-    .card li{ margin: 6px 0; }
-
-    .col-7{ grid-column: span 7; }
-    .col-5{ grid-column: span 5; }
-    .col-12{ grid-column: span 12; }
-
-    /* Highlight strip */
-    .strip{
-      background: linear-gradient(135deg, rgba(11,92,171,.18), rgba(255,255,255,.06));
-      border: 1px solid rgba(255,255,255,.14);
-      border-radius: var(--radius);
-      padding: 18px;
-      display:flex;
-      align-items:flex-start;
-      justify-content:space-between;
-      gap: 14px;
-      box-shadow: var(--shadow);
-    }
-    .strip strong{
-      display:block;
-      margin-bottom: 4px;
+      color: rgba(234,240,255,.78);
       font-size: 14px;
-      letter-spacing: .2px;
     }
-    .strip span{
-      display:block;
-      color: rgba(255,255,255,.86);
-      font-size: 13.5px;
+    .list li{margin:6px 0}
+    .line{
+      border:0; height:1px;
+      background: var(--line);
+      margin: 18px 0 0;
     }
+
+    /* Split */
+    .split{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:14px;
+    }
+    .box{
+      padding:18px;
+      border-radius: var(--radius);
+      border:1px solid var(--line);
+      background: rgba(13,21,43,.45);
+    }
+    .box h3{margin:0 0 8px}
+    .box p{margin:0; color:var(--muted)}
+    .box a{color: rgba(122,162,255,.95); font-weight:900}
+
+    /* CTA block */
+    .cta{
+      padding:28px;
+      border-radius: 26px;
+      border:1px solid rgba(234,240,255,.16);
+      background:
+        radial-gradient(800px 300px at 20% 10%, rgba(122,162,255,.18), transparent 55%),
+        radial-gradient(800px 300px at 90% 50%, rgba(167,255,218,.10), transparent 55%),
+        rgba(13,21,43,.55);
+      box-shadow: var(--shadow);
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:14px;
+      flex-wrap:wrap;
+    }
+    .cta h2{margin:0; font-size: 22px; letter-spacing:-.01em}
+    .cta p{margin:6px 0 0; color:var(--muted); max-width: 74ch}
 
     /* Footer */
-    footer{
-      margin-top: 20px;
-      padding: 18px 0 28px;
-      border-top: 1px solid rgba(255,255,255,.12);
-      color: rgba(255,255,255,.80);
-      font-size: 12.5px;
-    }
-    footer .foot-grid{
+    footer{padding:26px 0 36px; color: rgba(234,240,255,.62)}
+    .foot{
       display:flex;
-      gap: 12px;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
+      justify-content:space-between;
+      gap:16px;
+      flex-wrap:wrap;
+      border-top:1px solid var(--line);
+      padding-top:16px;
+      font-size: 13px;
     }
+    .foot a{color: rgba(122,162,255,.95); font-weight:900}
 
     /* Responsive */
-    @media (max-width: 940px){
-      .hero-grid{ grid-template-columns: 1fr; }
-      .col-7, .col-5{ grid-column: span 12; }
-      .nav{ justify-content:flex-start; }
+    @media (max-width: 980px){
+      .hero-grid{grid-template-columns: 1fr}
+      .card{grid-column: span 6}
+      .split{grid-template-columns: 1fr}
+      .nav-links{display:none}
+    }
+    @media (max-width: 640px){
+      .hero-main{padding:28px 20px}
+      .hero-side{padding:20px}
+      .card{grid-column: span 12}
+      .cta{padding:22px}
     }
   </style>
 </head>
 
 <body>
-  <header class="topbar">
-    <div class="wrap topbar-inner">
-      <div class="brand" aria-label="Cabeçalho">
-        <strong>Comunidade Fomento para Deep Techs</strong>
-        <span>Base colaborativa de fornecedores, prestadores e parceiros</span>
-      </div>
+  <header class="nav">
+    <div class="wrap">
+      <div class="nav-inner">
+        <a class="brand" href="#">
+          <span class="mark" aria-hidden="true"></span>
+          <span>AXIS Deep Tech</span>
+        </a>
 
-      <nav class="nav" aria-label="Navegação">
-        <a href="#sobre">Sobre</a>
-        <a href="#como-funciona">Como funciona</a>
-        <a href="#participar">Participar</a>
-        <a href="#lgpd">LGPD</a>
-      </nav>
+        <nav class="nav-links" aria-label="Navegação principal">
+          <a href="#sobre">Sobre</a>
+          <a href="#deeptech">Deep Tech</a>
+          <a href="#bases">Bases</a>
+          <a href="#para-quem">Para quem é</a>
+        </nav>
+
+        <div class="nav-cta">
+          <a class="btn" href="deep-tech.html"><small>+</small> Deep Tech</a>
+          <a class="btn btn-primary" href="participar.html">Participar</a>
+        </div>
+      </div>
     </div>
   </header>
 
   <main>
+    <!-- HERO -->
     <section class="hero">
-      <div class="wrap hero-grid">
-        <div class="hero-card">
-          <h1>Base de Fornecedores<br>da Comunidade</h1>
-          <p>
-            Um repositório público e evolutivo para organizar, consolidar e compartilhar fornecedores confiáveis
-            indicados por membros da comunidade. O objetivo é reduzir fricções, evitar retrabalho e facilitar
-            conexões para projetos de inovação.
-          </p>
+      <div class="wrap">
+        <div class="hero-grid">
+          <div class="panel hero-main">
+            <div class="kicker"><span class="dot" aria-hidden="true"></span>Ecossistema curado de inovação científica</div>
 
-          <div class="meta" aria-label="Destaques">
-            <span class="pill">Curadoria mensal</span>
-            <span class="pill">Indicações da comunidade</span>
-            <span class="pill">Uso gratuito</span>
-            <span class="pill">Evolutivo</span>
+            <h1>O eixo da inovação de base científica</h1>
+            <p class="subtitle">
+              O <strong>AXIS Deep Tech</strong> é um ambiente de articulação para startups, fornecedores e parceiros
+              que atuam com inovação de base científica e engenharia avançada.
+              Conexões relevantes, curadoria e responsabilidade no uso das informações.
+            </p>
+
+            <div class="hero-cta">
+              <a class="btn btn-primary" href="participar.html">Participar do ecossistema</a>
+              <a class="btn" href="deep-tech.html">Saiba mais sobre deep tech</a>
+            </div>
+
+            <p class="micro">
+              Acesso às bases do ecossistema mediante cadastro, garantindo qualidade, curadoria e uso responsável.
+              <a href="participar.html">Entenda como participar</a>.
+            </p>
           </div>
 
-          <div class="cta" aria-label="Ações">
-            <a class="btn btn-primary" href="#participar">Quero participar da base</a>
-            <a class="btn btn-ghost" href="#como-funciona">Entender como funciona</a>
-          </div>
+          <aside class="panel hero-side" aria-label="Resumo do ecossistema">
+            <p class="side-title">O que você encontra aqui</p>
+            <ul class="side-list">
+              <li>Base de startups deep tech em diferentes estágios</li>
+              <li>Base de fornecedores e parceiros especializados</li>
+              <li>Articulação entre ciência, mercado e políticas públicas</li>
+              <li>Conexões orientadas a impacto técnico e estrutural</li>
+            </ul>
+            <div class="badge-row" aria-label="Áreas de exemplo">
+              <span class="badge">Biotecnologia</span>
+              <span class="badge">Materiais avançados</span>
+              <span class="badge">IA aplicada</span>
+              <span class="badge">Energia e clima</span>
+              <span class="badge">Robótica</span>
+            </div>
+          </aside>
         </div>
-
-        <aside class="aside-card">
-          <h3>O que você encontra aqui</h3>
-          <ul>
-            <li>Fornecedores por área e especialidade</li>
-            <li>Contato e links relevantes</li>
-            <li>Contexto de uso (estágio e setor)</li>
-            <li>Atualização e organização mensal (book)</li>
-          </ul>
-        </aside>
       </div>
     </section>
 
+    <!-- SOBRE -->
+    <section id="sobre">
+      <div class="wrap">
+        <h2 class="section-title">Um ecossistema para quem constrói tecnologia de verdade</h2>
+        <p class="section-lead">
+          Aqui, tecnologia nasce da ciência, evolui por validação técnica e gera impacto estrutural de longo prazo.
+          Não trabalhamos com volume, exposição ou promessas vazias. Trabalhamos com profundidade, curadoria e conexões relevantes.
+        </p>
+
+        <div class="grid">
+          <div class="card">
+            <h3>Curadoria</h3>
+            <p>Dados consistentes, perfis padronizados e critérios claros para fortalecer confiança e utilidade prática.</p>
+          </div>
+          <div class="card">
+            <h3>Articulação</h3>
+            <p>Conexões qualificadas entre startups, fornecedores, pesquisadores, empresas e instituições.</p>
+          </div>
+          <div class="card">
+            <h3>Responsabilidade</h3>
+            <p>Uso adequado das informações e foco em relações de longo prazo, compatíveis com ciclos deep tech.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DEEP TECH -->
+    <section id="deeptech">
+      <div class="wrap">
+        <h2 class="section-title">O que é Deep Tech</h2>
+        <p class="section-lead">
+          Deep tech refere-se a tecnologias originadas de avanços científicos e de engenharia profunda,
+          desenvolvidas por pesquisa aplicada, experimentação rigorosa e ciclos longos de validação.
+        </p>
+
+        <div class="split">
+          <div class="box">
+            <h3>O que diferencia deep tech</h3>
+            <ul class="list">
+              <li>Base científica e engenharia avançada</li>
+              <li>Alta complexidade técnica e validação contínua</li>
+              <li>Ciclos longos de maturação e escalonamento</li>
+              <li>Barreiras tecnológicas reais de entrada</li>
+            </ul>
+          </div>
+          <div class="box">
+            <h3>Contexto Brasil e mundo</h3>
+            <p>
+              No mundo, deep tech é infraestrutura estratégica de competitividade e soberania tecnológica.
+              No Brasil, o potencial é grande em saúde, agro, energia, indústria e sustentabilidade, com desafios de articulação e escala.
+              <a href="deep-tech.html">Ler a explicação completa</a>.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- POR QUE AXIS -->
     <section>
       <div class="wrap">
-        <div class="strip" id="lgpd" role="note" aria-label="Aviso LGPD">
+        <h2 class="section-title">Por que “AXIS”</h2>
+        <p class="section-lead">
+          Axis significa eixo, linha central, estrutura em torno da qual sistemas se organizam e ganham direção.
+          Na ciência e na engenharia, o eixo não aparece, mas sustenta todo o movimento.
+        </p>
+      </div>
+    </section>
+
+    <!-- BASES -->
+    <section id="bases">
+      <div class="wrap">
+        <h2 class="section-title">Bases do ecossistema</h2>
+        <p class="section-lead">
+          O acesso às bases de startups e fornecedores ocorre mediante cadastro.
+          Isso preserva qualidade, curadoria e uso responsável das informações.
+        </p>
+
+        <div class="grid">
+          <div class="card">
+            <h3>Base de Startups Deep Tech</h3>
+            <p>Vitrine curada com perfis padronizados, estágio, TRL, área tecnológica e interesses de parceria.</p>
+          </div>
+          <div class="card">
+            <h3>Base de Fornecedores e Parceiros</h3>
+            <p>Fornecedores especializados, com serviços e áreas de atuação relevantes para tecnologias de alta complexidade.</p>
+          </div>
+          <div class="card">
+            <h3>Articulação e Oportunidades</h3>
+            <p>Conexões qualificadas e redução de fricções entre ciência, mercado e políticas públicas.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PARA QUEM É -->
+    <section id="para-quem">
+      <div class="wrap">
+        <h2 class="section-title">Para quem é o AXIS Deep Tech</h2>
+        <p class="section-lead">
+          O AXIS Deep Tech é um ambiente de articulação para diferentes atores que atuam na inovação de base científica.
+          Essa pluralidade é condição necessária para que deep tech exista fora do laboratório.
+        </p>
+
+        <div class="split">
+          <div class="box">
+            <h3>Quem participa</h3>
+            <ul class="list">
+              <li>Startups deep tech, em diferentes estágios de maturação tecnológica</li>
+              <li>Pesquisadores e empreendedores científicos</li>
+              <li>Fornecedores especializados, com atuação em tecnologias de alta complexidade</li>
+              <li>Empresas e organizações em busca de parcerias tecnológicas</li>
+            </ul>
+          </div>
+          <div class="box">
+            <h3>Quem se conecta</h3>
+            <ul class="list">
+              <li>Investidores e fundos que compreendem ciclos longos e risco tecnológico</li>
+              <li>Agências de fomento e instituições públicas voltadas à ciência e inovação</li>
+              <li>Iniciativas comprometidas com inovação profunda, consistente e de longo prazo</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA FINAL -->
+    <section>
+      <div class="wrap">
+        <div class="cta">
           <div>
-            <strong>LGPD</strong>
-            <span>
-              As informações aqui apresentadas foram fornecidas voluntariamente para fins de relacionamento profissional,
-              networking e apoio a projetos de inovação. Caso deseje corrigir, atualizar ou remover dados, utilize o canal
-              de contato indicado nesta página.
-            </span>
+            <h2>Faça parte do ecossistema</h2>
+            <p>
+              O AXIS Deep Tech é um ambiente curado. O acesso às bases ocorre mediante cadastro.
+              Participe para conectar-se a startups, fornecedores e parceiros da inovação de base científica.
+            </p>
           </div>
-          <div>
-            <a class="btn btn-ghost" href="#participar">Falar com a curadoria</a>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <a class="btn" href="deep-tech.html">Deep Tech</a>
+            <a class="btn btn-primary" href="participar.html">Participar</a>
           </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="sobre">
-      <div class="wrap grid">
-        <div class="card col-7">
-          <h2>Sobre esta base</h2>
-          <p>
-            Esta base foi criada para apoiar o ecossistema, oferecendo um local organizado e consultável para indicações
-            de fornecedores, prestadores de serviços e parceiros estratégicos usados por startups e projetos de inovação.
-          </p>
-          <p class="muted">
-            A base é pública, evolutiva e passa por curadoria periódica. O conteúdo pode ser consolidado em formato de book
-            mensal, para facilitar o acesso e a busca pelos membros.
-          </p>
-        </div>
-
-        <div class="card col-5">
-          <h2>Para quem é</h2>
-          <ul>
-            <li>Startups e empresas de base tecnológica</li>
-            <li>Projetos de P&D e inovação (públicos e privados)</li>
-            <li>Ambientes de inovação, ICTs e consultorias</li>
-            <li>Deep techs em diferentes estágios</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <section id="como-funciona">
-      <div class="wrap grid">
-        <div class="card col-12">
-          <h2>Como funciona</h2>
-          <ul>
-            <li>Você consulta fornecedores por área e especialidade</li>
-            <li>Entra em contato diretamente com os responsáveis indicados</li>
-            <li>Envia novas indicações, correções ou complementos para a curadoria</li>
-            <li>Mensalmente, o conteúdo pode ser revisado e consolidado em um book</li>
-          </ul>
-
-          <p class="muted" style="margin-top:12px;">
-            Observação: esta página é dinâmica e evolutiva. O layout e as seções serão aprimorados à medida que a base crescer.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <section id="participar">
-      <div class="wrap grid">
-        <div class="card col-7">
-          <h2>Participar da base</h2>
-          <p>
-            Quer incluir seu fornecedor, indicar um parceiro, corrigir dados ou sugerir melhorias? Utilize o formulário
-            oficial (hospedado no servidor da comunidade) para enviar as informações. O envio será direcionado para a curadoria.
-          </p>
-          <p class="muted">
-            Se você preferir, também pode sugerir melhorias e ajustes diretamente no privado da curadoria, para evitar
-            excesso de mensagens no grupo.
-          </p>
-
-          <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:12px;">
-            <a class="btn btn-primary" href="#form">Abrir formulário de participação</a>
-            <a class="btn btn-ghost" href="#proximos-passos">Ver próximos passos</a>
-          </div>
-        </div>
-
-        <div class="card col-5">
-          <h2>Contato da curadoria</h2>
-          <p class="muted" style="margin-bottom:10px;">
-            Para correções, atualizações e solicitações de remoção (LGPD), utilize o canal abaixo:
-          </p>
-          <ul>
-            <li><strong>E-mail:</strong> tozello@gmail.com</li>
-            <li><strong>Assunto sugerido:</strong> Base de Fornecedores - Atualização / Correção</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <section id="form">
-      <div class="wrap grid">
-        <div class="card col-12">
-          <h2>Formulário de participação</h2>
-          <p>
-            Este bloco está pronto para receber o formulário no HostGator. Assim que o endpoint estiver publicado,
-            basta trocar o <strong>action</strong> e ativar o envio para o e-mail da curadoria.
-          </p>
-
-          <!--
-            FORMULÁRIO (FRONT) - PRONTO PARA INTEGRAR COM HOSTGATOR
-            Quando você criar o arquivo PHP no HostGator, ajuste o action para o endereço final.
-            Exemplo:
-            action="https://m2d1.com/forms/base-fornecedores.php"
-          -->
-          <form action="https://m2d1.com/forms/base-fornecedores.php" method="POST" style="margin-top:14px;">
-            <div style="display:grid; grid-template-columns: repeat(12, 1fr); gap: 12px;">
-              <div style="grid-column: span 6;">
-                <label for="nome" style="display:block; font-weight:650; margin-bottom:6px;">Seu nome</label>
-                <input id="nome" name="nome" required
-                  style="width:100%; padding:10px 12px; border-radius:12px; border:1px solid #d6dde8;" />
-              </div>
-
-              <div style="grid-column: span 6;">
-                <label for="email" style="display:block; font-weight:650; margin-bottom:6px;">Seu e-mail</label>
-                <input id="email" name="email" type="email" required
-                  style="width:100%; padding:10px 12px; border-radius:12px; border:1px solid #d6dde8;" />
-              </div>
-
-              <div style="grid-column: span 6;">
-                <label for="empresa" style="display:block; font-weight:650; margin-bottom:6px;">Fornecedor / Empresa</label>
-                <input id="empresa" name="empresa" required
-                  style="width:100%; padding:10px 12px; border-radius:12px; border:1px solid #d6dde8;" />
-              </div>
-
-              <div style="grid-column: span 6;">
-                <label for="cidade" style="display:block; font-weight:650; margin-bottom:6px;">Cidade / Estado</label>
-                <input id="cidade" name="cidade"
-                  style="width:100%; padding:10px 12px; border-radius:12px; border:1px solid #d6dde8;" />
-              </div>
-
-              <div style="grid-column: span 6;">
-                <label for="categoria" style="display:block; font-weight:650; margin-bottom:6px;">Categoria principal</label>
-                <input id="categoria" name="categoria" placeholder="Ex.: Jurídico, Contábil, TI, Laboratório..."
-                  style="width:100%; padding:10px 12px; border-radius:12px; border:1px solid #d6dde8;" />
-              </div>
-
-              <div style="grid-column: span 6;">
-                <label for="site" style="display:block; font-weight:650; margin-bottom:6px;">Site / LinkedIn</label>
-                <input id="site" name="site" placeholder="https://"
-                  style="width:100%; padding:10px 12px; border-radius:12px; border:1px solid #d6dde8;" />
-              </div>
-
-              <div style="grid-column: span 12;">
-                <label for="descricao" style="display:block; font-weight:650; margin-bottom:6px;">Descrição</label>
-                <textarea id="descricao" name="descricao" rows="4"
-                  style="width:100%; padding:10px 12px; border-radius:12px; border:1px solid #d6dde8;"></textarea>
-              </div>
-
-              <div style="grid-column: span 12;">
-                <label style="display:flex; gap:10px; align-items:flex-start; font-size:13.5px; color:#1f2a3a;">
-                  <input type="checkbox" name="lgpd" required style="margin-top:3px;" />
-                  Autorizo o uso das informações enviadas para fins de relacionamento profissional, networking e apoio a projetos de inovação,
-                  nos termos descritos nesta página, podendo solicitar correção, atualização ou remoção a qualquer tempo.
-                </label>
-              </div>
-
-              <div style="grid-column: span 12; display:flex; gap:10px; flex-wrap:wrap;">
-                <button class="btn btn-primary" type="submit">Enviar para a curadoria</button>
-                <a class="btn btn-ghost" href="#lgpd">Ler aviso LGPD</a>
-              </div>
-            </div>
-          </form>
-
-          <p class="muted" style="margin-top:12px;">
-            Caso o formulário ainda não esteja ativo no HostGator, o botão pode não enviar. Assim que o arquivo PHP estiver publicado,
-            esta seção passará a funcionar automaticamente.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <section id="proximos-passos">
-      <div class="wrap grid">
-        <div class="card col-12">
-          <h2>Próximos passos</h2>
-          <ul>
-            <li>Publicar o endpoint do formulário no HostGator para envio direto ao e-mail da curadoria</li>
-            <li>Incluir a lista completa de fornecedores em ordem alfabética</li>
-            <li>Adicionar filtros por categoria, setor e estágio</li>
-            <li>Gerar versão mensal consolidada (book) para distribuição</li>
-            <li>Evoluir para modelo de catálogo com destaques e espaços patrocinados (opcional)</li>
-          </ul>
         </div>
       </div>
     </section>
   </main>
 
   <footer>
-    <div class="wrap foot-grid">
-      <div>
-        Comunidade Fomento para Deep Techs · Base colaborativa de fornecedores · Atualização contínua
-      </div>
-      <div>
-        © <span id="year"></span> · Contato: <a class="underline" href="mailto:tozello@gmail.com">tozello@gmail.com</a>
+    <div class="wrap">
+      <div class="foot">
+        <div>
+          <strong>AXIS Deep Tech</strong><br />
+          O eixo da inovação de base científica.
+        </div>
+        <div>
+          <a href="deep-tech.html">Deep Tech</a> &nbsp;|&nbsp;
+          <a href="participar.html">Participar</a> &nbsp;|&nbsp;
+          <a href="contato.html">Contato</a>
+        </div>
+        <div>
+          <span>© <span id="year"></span> AXIS Deep Tech</span>
+        </div>
       </div>
     </div>
   </footer>
